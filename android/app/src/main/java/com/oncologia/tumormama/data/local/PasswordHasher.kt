@@ -2,7 +2,7 @@
 
 import java.security.MessageDigest
 import java.security.SecureRandom
-import android.util.Base64
+import java.util.Base64
 
 object PasswordHasher {
     private const val ITERATIONS = 120_000
@@ -13,7 +13,8 @@ object PasswordHasher {
         val salt = ByteArray(SALT_BYTES)
         SecureRandom().nextBytes(salt)
         val hash = pbkdf2(password.toCharArray(), salt, ITERATIONS, KEY_LENGTH_BITS)
-        return "pbkdf2$ITERATIONS$${Base64.encodeToString(salt, Base64.NO_WRAP)}$${Base64.encodeToString(hash, Base64.NO_WRAP)}"
+        val enc = Base64.getEncoder()
+        return "pbkdf2$ITERATIONS$${enc.encodeToString(salt)}$${enc.encodeToString(hash)}"
     }
 
     fun verify(password: String, stored: String): Boolean {
@@ -21,8 +22,9 @@ object PasswordHasher {
             val parts = stored.split("$")
             if (parts.size != 4) return false
             val iterations = parts[1].toIntOrNull() ?: return false
-            val salt = Base64.decode(parts[2], Base64.NO_WRAP)
-            val expected = Base64.decode(parts[3], Base64.NO_WRAP)
+            val dec = Base64.getDecoder()
+            val salt = dec.decode(parts[2])
+            val expected = dec.decode(parts[3])
             val actual = pbkdf2(password.toCharArray(), salt, iterations, expected.size * 8)
             return MessageDigest.isEqual(expected, actual)
         }

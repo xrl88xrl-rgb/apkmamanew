@@ -1,0 +1,6 @@
+{
+    "recommendations": [
+        "androidgradletools.android-ide-extension",
+        "github.vscode-github-actions"
+    ]
+}

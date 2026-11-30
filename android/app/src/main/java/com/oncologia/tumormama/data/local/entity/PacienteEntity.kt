@@ -1,0 +1,92 @@
+﻿package com.oncologia.tumormama.data.local.entity
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "pacientes")
+data class PacienteEntity(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    @ColumnInfo(name = "nombre") val nombre: String? = null,
+    @ColumnInfo(name = "apellidos") val apellidos: String? = null,
+    @ColumnInfo(name = "cirujano") val cirujano: String? = null,
+    @ColumnInfo(name = "edad") val edad: Int? = null,
+    @ColumnInfo(name = "peso_kg") val pesoKg: Double? = null,
+    @ColumnInfo(name = "talla_cm") val tallaCm: Double? = null,
+    @ColumnInfo(name = "menopausia") val menopausia: String? = null,
+    @ColumnInfo(name = "antecedentes") val antecedentes: String? = null,
+    @ColumnInfo(name = "antecedente_familiar_ca") val antecedenteFamiliarCa: String? = null,
+
+    @ColumnInfo(name = "mama_afectada") val mamaAfectada: String? = null,
+    @ColumnInfo(name = "cuadrante_afectado") val cuadranteAfectado: String? = null,
+    @ColumnInfo(name = "multifocalidad") val multifocalidad: String? = null,
+    @ColumnInfo(name = "estado_ganglionar_clinico") val estadoGanglionarClinico: String? = null,
+    @ColumnInfo(name = "invasion_local_clinica") val invasionLocalClinica: String? = null,
+    @ColumnInfo(name = "neoadyuvancia") val neoadyuvancia: String? = null,
+    @ColumnInfo(name = "birads_us") val biradsUs: String? = null,
+    @ColumnInfo(name = "birads_mx") val biradsMx: String? = null,
+    @ColumnInfo(name = "calcificaciones_mx") val calcificacionesMx: String? = null,
+
+    @ColumnInfo(name = "us_axilar") val usAxilar: String? = null,
+    @ColumnInfo(name = "us_ganglios_sospechosos") val usGangliosSospechosos: Int? = null,
+    @ColumnInfo(name = "us_grosor_cortical_mm") val usGrosorCorticalMm: Double? = null,
+    @ColumnInfo(name = "us_hilio_graso") val usHilioGraso: String? = null,
+    @ColumnInfo(name = "us_diametro_corto_mm") val usDiametroCortoMm: Double? = null,
+    @ColumnInfo(name = "us_diametro_largo_mm") val usDiametroLargoMm: Double? = null,
+    @ColumnInfo(name = "us_forma_ganglio") val usFormaGanglio: String? = null,
+    @ColumnInfo(name = "descripcion_us") val descripcionUs: String? = null,
+    @ColumnInfo(name = "paaf") val paaf: String? = null,
+    @ColumnInfo(name = "trucut") val trucut: String? = null,
+
+    @ColumnInfo(name = "tipo_histologico") val tipoHistologico: String? = null,
+    @ColumnInfo(name = "grado_histologico") val gradoHistologico: String? = null,
+    @ColumnInfo(name = "indice_mitotico") val indiceMitotico: String? = null,
+    @ColumnInfo(name = "pleomorfismo") val pleomorfismo: String? = null,
+    @ColumnInfo(name = "necrosis_tumoral") val necrosisTumoral: String? = null,
+    @ColumnInfo(name = "diferenciacion_glandular") val diferenciacionGlandular: String? = null,
+    @ColumnInfo(name = "inflamacion_leucocitaria") val inflamacionLeucocitaria: String? = null,
+    @ColumnInfo(name = "pt_tamano_mm") val ptTamanoMm: Double? = null,
+    @ColumnInfo(name = "permeacion_linfatica") val permeacionLinfatica: String? = null,
+    @ColumnInfo(name = "permeacion_vascular") val permeacionVascular: String? = null,
+    @ColumnInfo(name = "invasion_perineural") val invasionPerineural: String? = null,
+    @ColumnInfo(name = "extension_extracapsular") val extensionExtracapsular: String? = null,
+    @ColumnInfo(name = "margenes") val margenes: String? = null,
+
+    @ColumnInfo(name = "ihq") val ihq: String? = null,
+    @ColumnInfo(name = "re") val re: Double? = null,
+    @ColumnInfo(name = "rp") val rp: Double? = null,
+    @ColumnInfo(name = "her2_score") val her2Score: String? = null,
+    @ColumnInfo(name = "her2_fish") val her2Fish: String? = null,
+    @ColumnInfo(name = "ki67") val ki67: Double? = null,
+    @ColumnInfo(name = "subtipo_molecular") val subtipoMolecular: String? = null,
+
+    @ColumnInfo(name = "fecha_cirugia") val fechaCirugia: String? = null,
+    @ColumnInfo(name = "tec_q") val tecQ: String? = null,
+    @ColumnInfo(name = "tipo_cirugia_mama") val tipoCirugiaMama: String? = null,
+    @ColumnInfo(name = "bgc_realizada") val bgcRealizada: String? = null,
+    @ColumnInfo(name = "bgc_metodo") val bgcMetodo: String? = null,
+    @ColumnInfo(name = "bgc_n_extraidos") val bgcNExtraidos: Int? = null,
+    @ColumnInfo(name = "bgc_n_positivos") val bgcNPositivos: Int? = null,
+    @ColumnInfo(name = "bgc_intraop_resultado") val bgcIntraopResultado: String? = null,
+    @ColumnInfo(name = "bgc_tamano_metastasis") val bgcTamanoMetastasis: String? = null,
+    @ColumnInfo(name = "ganglios_palpables_transop") val gangliosPalpablesTransop: String? = null,
+    @ColumnInfo(name = "linfadenectomia") val linfadenectomia: String? = null,
+    @ColumnInfo(name = "metodo_confirmacion_ganglionar") val metodoConfirmacionGanglionar: String? = null,
+    @ColumnInfo(name = "infiltracion_ganglionar_axilar") val infiltracionGanglionarAxilar: String? = null,
+    @ColumnInfo(name = "total_ganglios_resecados") val totalGangliosResecados: Int? = null,
+    @ColumnInfo(name = "total_ganglios_infiltrados") val totalGangliosInfiltrados: Int? = null,
+
+    @ColumnInfo(name = "tratamiento_oncologico") val tratamientoOncologico: String? = null,
+    @ColumnInfo(name = "complicados") val complicados: String? = null,
+    @ColumnInfo(name = "complicaciones") val complicaciones: String? = null,
+    @ColumnInfo(name = "recidiva_tumoral") val recidivaTumoral: String? = null,
+    @ColumnInfo(name = "estado_vital") val estadoVital: String? = null,
+    @ColumnInfo(name = "sobrevida") val sobrevida: Int? = null,
+
+    @ColumnInfo(name = "imc") val imc: Double? = null,
+    @ColumnInfo(name = "edad_cat") val edadCat: String? = null,
+    @ColumnInfo(name = "tamano_t") val tamanoT: Double? = null,
+    @ColumnInfo(name = "estadio_t") val estadioT: String? = null,
+    @ColumnInfo(name = "pt_estadio") val ptEstadio: String? = null,
+    @ColumnInfo(name = "fecha_registro") val fechaRegistro: String? = null
+)

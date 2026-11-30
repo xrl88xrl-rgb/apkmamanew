@@ -35,17 +35,19 @@ jobs:
           gradle-version: "8.11.1"
 
       - name: Run unit tests
-        run: gradle :app:testDebugUnitTest
+        run: gradle :app:testDebugUnitTest --stacktrace
 
       - name: Build debug APK
+        if: always()
         run: gradle :app:assembleDebug
 
       - name: Upload debug APK
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: registro-tumores-mama-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          if-no-files-found: warn
 
       - name: Upload unit test report
         if: always()
